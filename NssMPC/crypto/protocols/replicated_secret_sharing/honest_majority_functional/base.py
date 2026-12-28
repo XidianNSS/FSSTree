@@ -183,7 +183,7 @@ def check_zero(x):
     w_open = open(w)
     res = (w_open.tensor == 0) + 0
     if res.flatten().sum() != x.numel():
-        pass
+        raise ValueError("The two parties' calculations do not agree, and there may be a malicious party involved!")
     return res
 
 
